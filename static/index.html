@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181b18">
+  <meta name="description" content="从招聘邮箱中提取笔试与面试安排，整理成一张清晰、可编辑的校招日程表。">
+  <title>校招雷达 · campus-radar</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar" aria-label="侧边栏">
+      <div class="sidebar-glow" aria-hidden="true"></div>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="14.5" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="8.5" stroke="currentColor" stroke-opacity=".52" stroke-width="1.5"/>
+            <path d="M20 20 31.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="28.6" cy="11.4" r="3.4" fill="#f06a36"/>
+            <circle cx="20" cy="20" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-name">校招雷达</span>
+          <span class="brand-en">CAMPUS-RADAR</span>
+        </div>
+        <button class="icon-button mobile-nav-button sidebar-close" id="sidebar-close" type="button" aria-label="关闭菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item is-active" type="button" data-nav="dashboard">
+          <span class="nav-text">总览</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="library">
+          <span class="nav-text">日程</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="accounts">
+          <span class="nav-text">邮箱</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="models">
+          <span class="nav-text">模型</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="shell">
+      <header class="mobile-header">
+        <button class="icon-button mobile-nav-button" id="mobile-menu" type="button" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <span class="mobile-brand">校招雷达</span>
+        <span class="mobile-header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="page" id="main" tabindex="-1">
+        <div class="view-root" id="view-root" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="event-drawer" id="event-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1" hidden></aside>
+
+  <dialog class="confirm-dialog" id="confirm-dialog">
+    <form method="dialog" class="confirm-card">
+      <div class="confirm-mark" id="confirm-mark" aria-hidden="true"></div>
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-message"></p>
+      <label class="confirm-option" data-confirm-option hidden>
+        <input type="checkbox" id="confirm-option">
+        <span id="confirm-option-label"></span>
+      </label>
+      <div class="confirm-actions">
+        <button class="button button-ghost" value="cancel" type="submit">取消</button>
+        <button class="button button-danger" id="confirm-button" value="confirm" type="submit">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="account-settings-dialog" aria-label="同步设置">
+    <form class="confirm-card" id="account-settings-form">
+      <div class="form-field">
+        <label class="field-label" for="account-settings-sync-days">同步范围</label>
+        <select class="select" id="account-settings-sync-days" name="sync_days"></select>
+      </div>
+      <div class="form-error" data-form-error hidden></div>
+      <div class="confirm-actions">
+        <button class="button button-ghost" type="button" data-action="close-account-settings">取消</button>
+        <button class="button button-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-radar" aria-hidden="true">
+      <span class="boot-ring boot-ring-1"></span>
+      <span class="boot-ring boot-ring-2"></span>
+      <span class="boot-sweep"></span>
+      <span class="boot-core"></span>
+      <span class="boot-ping"></span>
+    </div>
+    <p class="boot-title">正在校准雷达</p>
+    <p class="boot-copy">整理你的校招日程…</p>
+  </div>
+
+  <noscript>
+    <div class="noscript-message">校招雷达需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
